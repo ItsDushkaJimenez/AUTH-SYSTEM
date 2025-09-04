@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a AuthApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(120deg, #f8fafc 0%, #e0e7ef 100%);
+            color: #222;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4rem 1.5rem 4rem;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            position: relative;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            position: absolute;
+            left: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+        .hamburger span {
+            height: 4px;
+            width: 28px;
+            background: #2b4a6f;
+            margin: 4px 0;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #2b4a6f;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            transition: right 0.3s;
+        }
+        nav a {
+            text-decoration: none;
+            color: #2b4a6f;
+            font-weight: 600;
+            margin-left: 2rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav a:hover {
+            background: #2b4a6f;
+            color: #fff;
+        }
+        @media (max-width: 700px) {
+            header {
+                padding: 1.2rem 1rem 1rem 1rem;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
+            .hamburger {
+                display: flex;
+            }
+            nav {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #fff;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+                display: none;
+            }
+            nav.active {
+                display: flex;
+            }
+            nav a {
+                margin: 1rem 0;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 70vh;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #2b4a6f;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: #4a6073;
+            margin-bottom: 2.5rem;
+        }
+        .cta-btn {
+            background: #2b4a6f;
+            color: #fff;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .cta-btn:hover {
+            background: #18304a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" id="hamburger-menu" aria-label="Abrir menú" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="logo">AuthApp</div>
+        <nav id="main-nav">
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>Bienvenido a AuthApp</h1>
+        <p>Tu puerta de entrada a una experiencia segura, moderna y sencilla.<br>Descubre lo fácil que es gestionar tu acceso.</p>
+        <a href="register.html"><button class="cta-btn">¡Regístrate ahora!</button></a>
+    </section>
+    <script>
+        const hamburger = document.getElementById('hamburger-menu');
+        const nav = document.getElementById('main-nav');
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        hamburger.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                nav.classList.toggle('active');
+            }
+        });
+    </script>
+</body>
+</html>

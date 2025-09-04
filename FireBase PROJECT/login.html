@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | AuthApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(120deg, #e0e7ef 0%, #f8fafc 100%);
+            color: #222;
+        }
+        .container {
+            max-width: 400px;
+            margin: 7vh auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(44, 74, 111, 0.08);
+            padding: 2.5rem 2rem 2rem 2rem;
+        }
+        h2 {
+            text-align: center;
+            color: #2b4a6f;
+            margin-bottom: 2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4a6073;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid #cfd8dc;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #f8fafc;
+        }
+        .remember {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .remember input {
+            margin-right: 0.5rem;
+        }
+        .login-btn {
+            width: 100%;
+            background: #2b4a6f;
+            color: #e3c6c6;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .login-btn:hover {
+            background: #18304a;
+        }
+        .register-link {
+            display: block;
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #2b4a6f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .register-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <!-- Firebase Auth -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <div class="container">
+        <h2>Iniciar Sesión</h2>
+        <form id="login-form">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" name="username" placeholder="Tu usuario" required>
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" placeholder="Tu contraseña" required>
+            <div class="remember">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember" style="margin:0; font-weight:400;">Recordarme</label>
+            </div>
+            <button type="submit" class="login-btn">Entrar</button>
+        </form>
+        <a href="register.html" class="register-link">¿No tienes cuenta? Regístrate</a>
+    </div>
+    <script>
+        // Configuración de Firebase
+        const firebaseConfig = {
+            apiKey: "TU_API_KEY",
+            authDomain: "TU_AUTH_DOMAIN",
+            projectId: "TU_PROJECT_ID",
+            // ...otros datos opcionales
+        };
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+
+        document.getElementById('login-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const emailOrUser = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            // Solo login por email
+            if (!emailOrUser.includes('@')) {
+                alert('Por favor, ingresa tu correo electrónico (no solo usuario)');
+                return;
+            }
+            try {
+                await auth.signInWithEmailAndPassword(emailOrUser, password);
+                alert('¡Bienvenido! Has iniciado sesión correctamente.');
+                // Redirigir a homepage o dashboard
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
